@@ -1,0 +1,35 @@
+{
+    "manifest_version": 3,
+    "name": "Malicious URL Detector",
+    "version": "1.0",
+    "description": "Detects and blocks malicious websites using VirusTotal API.",
+    "permissions": [
+      "scripting",
+      "tabs",
+      "activeTab",
+      "storage"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "run_at": "document_start"
+      }
+    ],
+    "web_accessible_resources": [
+      {
+        "resources": ["warning.html"],
+        "matches": ["<all_urls>"]
+      }
+    ],
+    "action": {
+      "default_title": "Malicious URL Detector"
+    }
+  }
+  
